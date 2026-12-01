@@ -29,6 +29,22 @@ v3.37.169 (2026-09-23). Data: `backend/src/pf1data/bloodlines.js`. Runtime: `_bl
   rest): the type sets the claw energy, the resistance, the breath (cone 4 foes, line 2), the level-20 immunity and
   the arcana (+1 damage per die on spells of that energy, sorcerers). Elemental is still air (electricity) only.
 
+## House rule: one character's own bonus spells — v3.37.189
+Toby (ruling Q19, 2026-11-18): 'we generally replace Olbryn's weird bloodline spells with electricity/time/teleport
+type spells. I like to give Josh some choices.' `BONUS_SPELL_SWAPS` in `bloodlines.js` maps a player id to one
+bloodline and a replacement bonus-spell table; the engine reads bonus spells only through
+`bonusSpellsFor(key, playerId)`. It applies to that character as a SORCERER on that bloodline; a bloodrager reads the
+`rager` table, and everyone else reads the book list.
+
+- **olbryn / elemental** (Josh's picks, 2026-11-30): 3 Shocking Grasp, 5 Scorching Ray, 7 Haste, 9 Dimension Door,
+  11 Teleport, 13 Chain Lightning, 15 Elemental Body (the engine's single 4th-level one stands in for IV), 17
+  Stormbolts (APG), 19 Time Stop. The V menu reads them 1 to 9 in spell-level order.
+- A swap spell he already knew (Shocking Grasp, Haste, Teleport, Chain Lightning, Time Stop) leaves his counted
+  list (`_knownTrim`), so the pick comes back. The replaced spells (Burning Hands, Protection from Electricity
+  (Communal), Summon Monster VIII) are ordinary sorcerer spells again: his only if he learns them.
+- **PGM**: `bloodlines.js` is poker's file byte for byte and PGM's player ids are the lowercased names, so the same
+  swap applies there (pgm189.py).
+
 ## Not modelled yet (written down; the picker says "(not yet)")
 Arcane Bond, Metamagic Adept, School Power, Arcane Apotheosis; Long Limbs, Unusual Anatomy; Touch of
 Destiny, Within Reach, Destiny Realized; Laughing Touch, Woodland Stride, Fey Magic; Incorporeal

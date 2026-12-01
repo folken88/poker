@@ -2176,6 +2176,24 @@
 //                     affecting (undead/constructs immune). One applier now lands every save-or-
 //                     suffer outcome (single and mass); bots sweep the field with the mass ones.
 //                     Chips for all three. Tests 246+; CLIENT_BUILD unchanged.
+//  3.37.189 2026-12-01 OLBRYN'S BLOODLINE SPELLS ARE JOSH'S PICKS (Toby's ruling Q19: 'we generally replace Olbryn's weird
+//                     bloodline spells with electricity/time/teleport type spells. I like to give Josh some choices';
+//                     Josh chose 2026-11-30). bloodlines.js BONUS_SPELL_SWAPS, read through bonusSpellsFor(key, playerId):
+//                     for player 'olbryn' on the elemental bloodline the bonus spells are Shocking Grasp, Scorching Ray
+//                     (kept), Haste, Dimension Door, Teleport, Chain Lightning, Elemental Body (kept — the engine has one,
+//                     a 4th-level spell), STORMBOLTS and Time Stop. Any other elemental sorcerer keeps the book list; the
+//                     bloodrager table is untouched. The five he already knew (Shocking Grasp, Haste, Teleport, Chain
+//                     Lightning, Time Stop) leave his counted list, so five picks come back. Burning Hands, Protection
+//                     from Electricity (Communal) and Summon Monster VIII are no longer his unless he learns them.
+//                     NEW SPELL — STORMBOLTS (APG: Clr/Drd/Sor-Wiz 8): up to 6 foes, 1d8 electricity per level (max 20d8),
+//                     Fortitude half, a failed save stuns a round. On the cleric, oracle, druid, wizard and sorcerer lists.
+//                     TIME STOP checked against Josh's run silent-compass (room 2): it rolled 5 free castings and counted
+//                     five non-hostile casts down to 0 — no change. THE V MENU: Josh reports Tab and the arrows do not step
+//                     through it in combat; NOT reproduced on this build (door, his turn, off turn, inside Time Stop, focus
+//                     on the page or on a button), so NO fix. The blind log had been gated to player 'josh' and recorded
+//                     nothing since 2026-11-18 (he pilots Olbryn): it now ships for any character while blind mode is on,
+//                     and every dungeon key is traced with its focus element and the open menu. Tests 346-350.
+//                     CLIENT_BUILD 33889.
 //  3.37.188 2026-11-19 TOBY'S RULINGS, THIRD BATCH — BLOODRAGER BLOODLINES FROM THE ADVANCED CLASS GUIDE (14i: 'use the real acg
 //                     when it makes sense for our format'). A bloodrager no longer borrows the sorcerer's ladder: every
 //                     bloodline carries a `rager` table with the ACG powers at 1 / 4 / 8 / 12 / 16 / 20 and the ACG bonus
@@ -2564,9 +2582,9 @@
 //                     level negative energy, max 150, Will half; the undead are HEALED by it). Bots
 //                     now pick the right cleanse for the affliction. Neutralize Poison deferred —
 //                     the engine has no poison condition to cure. Tests 250+; CLIENT_BUILD unchanged.
-const VERSION = '3.37.188';
+const VERSION = '3.37.189';
 // The client bundle stamp — bumped with EVERY client.js deploy; /api/version
 // serves it so a live tab can hear that its files are stale (v3.37.113).
-const CLIENT_BUILD = 33884;   // v3.37.184: V casts domain and bloodline spells (they leave the blind Spellbook); six party-wide wards carry '(Communal)'
-const HEADLINE = "The Iron Gods firearms: eight real guns, grit and deeds for gunslingers, and every gun hits touch AC.";
+const CLIENT_BUILD = 33889;   // v3.37.189: the blind key trace (every dungeon key, with focus and open menu) and the blind log for any character while blind mode is on
+const HEADLINE = "Olbryn's bloodline spells are now Josh's picks: Shocking Grasp, Haste, Dimension Door, Teleport, Chain Lightning, Stormbolts and Time Stop. Stormbolts is new, from the Advanced Player's Guide.";
 module.exports = { VERSION, HEADLINE, CLIENT_BUILD };

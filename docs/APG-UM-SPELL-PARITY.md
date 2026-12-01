@@ -63,6 +63,14 @@ Body (UM, magus version), Dimensional Blade, Undeath to Death.
    ends on them (new heal rider `cleanseRider`). A curse is not on the list
    (Remove Curse); the ability-damage clause has no surface.
 
+## Single imports
+
+- **Stormbolts** (APG: Clr 8, Drd 8, Sor/Wiz 8, Witch 8) 🔧 — v3.37.189, brought in as Josh's pick for Olbryn's
+  8th-level bloodline spell (TOBY-QUESTIONS, ruled 19). Up to 6 foes, 1d8 electricity per caster level (max 20d8)
+  and STUNNED a round; Fortitude halves and negates the stun (the existing `stunRider`). On the cleric, oracle,
+  druid, wizard and sorcerer lists at the 8th-level unlock. Adaptation: the book's 30-ft spread around the caster
+  that spares chosen creatures is the engine's field burst of six foes; allies are never struck.
+
 ## Queued (batches of 5, in priority order — pending TOBY-QUESTIONS 16a)
 
 - **Batch A2 — magus & inquisitor staples (UM/APG):** Chill Touch is CRB;

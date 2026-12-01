@@ -86,7 +86,7 @@
     try {
       const me = state.deps?.state?.me;
       const id = String(me?.player_id || me?.nickname || '').toLowerCase();
-      return !!id && LOG_SHIP_PLAYERS.includes(id);
+      return !!id && (state.on || LOG_SHIP_PLAYERS.includes(id));   // v3.37.189: any character while blind mode is ON — Josh pilots Olbryn and others, and 'josh'-only had recorded nothing since 2026-11-18
     } catch (_) { return false; }
   }
   function _flushShip() {

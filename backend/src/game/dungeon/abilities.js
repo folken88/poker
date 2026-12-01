@@ -804,7 +804,7 @@ module.exports = ({ ABILITY_MOD, CAST_MOD, SICKENED_PENALTY, SICKENED_ROUNDS, BL
     m._bloodPowers.push({ key: 'bl_info', name: `Bloodline: ${bl.name}`, icon: bl.icon, blood: true, cost: 'free', freeAction: true, effect: 'bloodinfo', target: 'self', desc: `${bl.blurb} Press to hear what your blood grants right now.` });
     // BONUS SPELLS — the first implemented candidate per level; not on the class list → appended
     const kitKeys = new Set(kitFor(m.cls).abilities.map(a => a.key));
-    for (const [cl, cands] of Object.entries((rager ? rager.spells : bl.spells) || {})) {
+    for (const [cl, cands] of Object.entries((rager ? rager.spells : BLOOD.bonusSpellsFor(key, m.playerId)) || {})) {   // v3.37.189: a character's ruled swap (Olbryn — Toby's Q19, Josh's picks) replaces the book list
       if (lvl < Number(cl)) continue;
       const k = (cands || []).find(c => _spellAny(c)), _sp = k ? _spellAny(k) : null;
       if (!k) { m._bloodMissing.push(cands[0]); continue; }

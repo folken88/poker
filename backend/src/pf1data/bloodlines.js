@@ -39,6 +39,9 @@
 //
 // spells: class level → CANDIDATE spell keys (the first one the engine implements wins;
 // none implemented → that bonus spell is skipped and the info entry says which).
+//
+// HOUSE RULE — BONUS_SPELL_SWAPS (v3.37.189, Toby's ruling Q19): one character may carry its own bonus-spell table
+// for one bloodline. The engine reads bonus spells through bonusSpellsFor(key, playerId), never `bl.spells` directly.
 
 const R = (n) => () => n;   // constant-by-level helper
 
@@ -317,9 +320,27 @@ for (const k of Object.keys(_BASE)) {
 }
 
 const BLOODLINE_KEYS = Object.keys(BLOODLINES);
+// HOUSE RULE (Toby, ruling Q19, 2026-11-18: 'we generally replace Olbryn's weird bloodline spells with
+// electricity/time/teleport type spells. I like to give Josh some choices.'). Josh chose on 2026-11-30, one spell
+// level at a time: Shocking Grasp for Burning Hands, Scorching Ray kept, Haste for Protection from Electricity
+// (Communal), Dimension Door / Teleport / Chain Lightning for Elemental Body I-III, Elemental Body IV kept 'for now'
+// (the engine has ONE Elemental Body, a 4th-level spell — it is the fallback candidate), Stormbolts (APG) for Summon
+// Monster VIII, Time Stop for Elemental Swarm. Keyed by player id; it applies only while that character holds the
+// named bloodline as a SORCERER (a bloodrager reads the ACG `rager` table). Everyone else with the elemental
+// bloodline keeps the book's list.
+const BONUS_SPELL_SWAPS = {
+  olbryn: { bloodline: 'elemental', spells: { 3: ['shockinggrasp'], 5: ['scorchingray'], 7: ['haste'], 9: ['dimensiondoor'], 11: ['teleport'], 13: ['chainlightning'], 15: ['elementalbody4', 'elementalbody'], 17: ['stormbolts'], 19: ['timestop'] } },
+};
 /** Normalize any stored value to a real bloodline key or 'none'. */
 const bloodlineKey = (k) => (k && BLOODLINES[String(k).toLowerCase()]) ? String(k).toLowerCase() : 'none';
 const bloodlineName = (k) => (BLOODLINES[bloodlineKey(k)] || {}).name || 'None';
+/** A SORCERER's bonus-spell table (class level → candidate keys) for this bloodline: the character's ruled swap
+ *  (BONUS_SPELL_SWAPS, by player id) when it names this bloodline, else the bloodline's own book list. */
+function bonusSpellsFor(k, playerId) {
+  const bl = BLOODLINES[bloodlineKey(k)]; if (!bl) return {};
+  const sw = BONUS_SPELL_SWAPS[String(playerId || '').toLowerCase()];
+  return (sw && sw.bloodline === bl.key) ? sw.spells : (bl.spells || {});
+}
 /** Picker rows for the lobby (pf1meta): key, name, icon, blurb, the power names by level. */
 function bloodlineList() {
   return [{ key: 'none', name: 'None (no bloodline)', icon: '—', blurb: 'The engine’s old model: one extra free spell pick per spell level, no powers.' }]
@@ -330,4 +351,4 @@ function bloodlineList() {
  *  its `powers`; a picked bloodline replaces the generic Bloodline Surge. */
 const bloodlineClasses = ['sorcerer', 'bloodrager'];
 
-module.exports = { BLOODLINES, BLOODLINE_KEYS, DRAGONS, bloodlineKey, bloodlineName, bloodlineList, bloodlineClasses };
+module.exports = { BLOODLINES, BLOODLINE_KEYS, DRAGONS, BONUS_SPELL_SWAPS, bloodlineKey, bloodlineName, bonusSpellsFor, bloodlineList, bloodlineClasses };

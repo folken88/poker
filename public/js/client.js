@@ -1020,7 +1020,7 @@
   // bundle's baked stamp; the server reports which bundle it SHIPPED. On
   // mismatch: toast + SPOKEN nag ("press Command Option R"), repeated every ten
   // minutes while stale — a blind player must never miss it.
-  const CLIENT_BUILD = 33884;
+  const CLIENT_BUILD = 33889;
   let _staleNaggedAt = 0;
   const _checkVersion = () => fetch('/api/version').then(r => r.json()).then(v => {
     if (!v || !v.version) return;
@@ -2264,6 +2264,18 @@
   //   1-9 target an enemy · A attack · L lightning · S stink · O/Enter door · B bail
   document.addEventListener('keydown', (e) => {
     if (document.body.dataset.screen !== 'dungeon') return;
+    // v3.37.189 KEY TRACE (Josh: 'tab is not working in the bloodline/domain spell (V) menu… in combat'). Tab and the
+    // arrows DO step through V on this build in every state tried here, so the cause is on his machine and unseen.
+    // With blind mode on, each dungeon key is noted to the blind log BEFORE any guard below can drop it: the key, the
+    // element that had focus, any modifier, the open menu and the run status. A key typed into a text field is noted
+    // without the key itself.
+    if (window.BlindMode?.isOn?.() && !e.repeat) {
+      try {
+        const _tg = e.target?.tagName || '?', _typing = (_tg === 'INPUT' || _tg === 'TEXTAREA' || _tg === 'SELECT' || !!e.target?.isContentEditable);
+        const _open = [_dunVsp && 'V', _dunSbMode && 'Spellbook', _dunSbp && 'K', _dunDmp && 'Domains', _dunProg && 'X', _dunMmMenu && 'G', _dunPadAssign && 'N-assign', _dunPad && 'N', _dunEnemyMode && 'E', _dunSessionMode && 'Session', _dunTarget && 'Target', _dunAllyPick && 'AllyPick', _dunDispelPick && 'DispelPick', _dunModePick && 'ModePick', _dunRacial && 'Racial', _dunManeuvers && 'Maneuvers', _dunImbuedMode && 'Imbued', _blindHelp && 'Help'].filter(Boolean).join('+') || 'none';
+        window.BlindMode.log?.('key', _typing ? '(typing)' : e.key, 'on ' + _tg + ((e.metaKey || e.ctrlKey || e.altKey) ? ' +modifier' : ''), 'menu ' + _open, 'status ' + (state.dungeon?.status || '?'));
+      } catch (_) {}
+    }
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;

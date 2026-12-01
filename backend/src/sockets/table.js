@@ -18,6 +18,8 @@ function meOf(socket) { return socket.data.player; }
 // Players whose blind-mode activity is streamed to backend/logs/blind.jsonl
 // (blind:log handler below). Lowercased player ids. Defaults to Josh, our
 // blind tester; extend via BLIND_LOG_PLAYERS="josh,someone" in the env.
+// v3.37.189: kept for reference only — the handler now logs ANY player whose client ships entries, and the client
+// ships whenever blind mode is on (see blindMode.js _shipEnabled).
 const BLIND_LOG_PLAYERS = new Set(
   (process.env.BLIND_LOG_PLAYERS || 'josh')
     .split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
@@ -488,7 +490,9 @@ function registerTableHandlers(io, socket, { tables, dungeons }) {
     const me = meOf(socket);
     if (!me) return;
     const id = String(me.player_id || '').toLowerCase();
-    if (!BLIND_LOG_PLAYERS.has(id)) return;
+    // v3.37.189: no player gate any more. The client ships only while BLIND MODE IS ON (or for the allow-list), and
+    // Josh pilots Olbryn, Dinvaya, Reese and others — the 'josh'-only gate had recorded nothing since 2026-11-18.
+    if (!id) return;
     if (!Array.isArray(entries) || !entries.length) return;
     const ts = new Date().toISOString();
     for (const e of entries.slice(0, 200)) {

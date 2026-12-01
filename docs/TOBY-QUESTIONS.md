@@ -8,10 +8,6 @@ Ruled section with the version that implemented it.
 
 ### Ruled 2026-11-18, still to build (the ruling is in; the work is queued)
 
-- **Q19 Olbryn's bloodline spells.** Ruling: 'we generally replace Olbryn's weird bloodline spells with
-  electricity/time/teleport type spells. I like to give Josh some choices.' To build: a short menu per bloodline
-  spell level (lightning, time and teleport spells) that Josh picks from, replacing Burning Hands, Scorching Ray,
-  Elemental Body and Summon Monster VIII on Olbryn. Needs Josh's picks (or a picker in the lobby).
 - **Q15 Antimagic Field.** Ruling: 'antimagic field stops magic for anyone in it, and we don't have a placement
   system really. I think if it's placed on a target they cannot use spells until they move at least 20' and it can
   affect multiple targets.' Not built yet: one detail decides how strong it is — see 15a below.
@@ -103,6 +99,15 @@ Ruled section with the version that implemented it.
 
 ## Ruled
 
+- **Ruling of 2026-11-18, built in v3.37.189:**
+  - **Olbryn's bloodline spells** (was 19): 'we generally replace Olbryn's weird bloodline spells with
+    electricity/time/teleport type spells. I like to give Josh some choices.' Josh chose on 2026-11-30: Shocking Grasp
+    (for Burning Hands), Scorching Ray kept, Haste (for Protection from Electricity (Communal)), Dimension Door,
+    Teleport and Chain Lightning (for Elemental Body I-III), Elemental Body IV kept 'for now', Stormbolts from the
+    Advanced Player's Guide (for Summon Monster VIII), Time Stop (for Elemental Swarm). It is Olbryn's list alone
+    (`BONUS_SPELL_SWAPS` in bloodlines.js, by player id); any other elemental sorcerer keeps the book's.
+    Two notes: the engine has ONE Elemental Body (a 4th-level spell, no tiers), so 'keep Elemental Body IV' keeps
+    that one; and nothing at 7th level is lightning, time or teleport yet — a 7th-level pick is still owed to Josh.
 - **Rulings of 2026-11-18, built in v3.37.185:**
   - **Enemy sidearms** (was 17): 'most enemies would have some manner of ranged option but it would be less potent
     than their melee.' A grounded melee foe under a flying party throws (javelin, dagger, sling, darts, a giant's
