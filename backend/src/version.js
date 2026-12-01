@@ -2176,6 +2176,12 @@
 //                     affecting (undead/constructs immune). One applier now lands every save-or-
 //                     suffer outcome (single and mass); bots sweep the field with the mass ones.
 //                     Chips for all three. Tests 246+; CLIENT_BUILD unchanged.
+//  3.37.190 2026-12-01 TIME STOP'S FREE CASTINGS END WITH THE TURN (found while checking Josh's 'see if timestop is working
+//                     right' against silent-compass, where it behaved). The counter was cleared only by a hostile SPELL or
+//                     at the door: cast Time Stop, use two of five, end the turn with a staff swing, and the other three
+//                     were still free on the next turn — the spell's own text says 'this turn'. _abTimeStop stamps the
+//                     round; _useAbility closes a window stamped with an earlier round, silently. Mixin only (PGM gets it
+//                     by sync). Test 351. CLIENT_BUILD unchanged.
 //  3.37.189 2026-12-01 OLBRYN'S BLOODLINE SPELLS ARE JOSH'S PICKS (Toby's ruling Q19: 'we generally replace Olbryn's weird
 //                     bloodline spells with electricity/time/teleport type spells. I like to give Josh some choices';
 //                     Josh chose 2026-11-30). bloodlines.js BONUS_SPELL_SWAPS, read through bonusSpellsFor(key, playerId):
@@ -2582,9 +2588,9 @@
 //                     level negative energy, max 150, Will half; the undead are HEALED by it). Bots
 //                     now pick the right cleanse for the affliction. Neutralize Poison deferred —
 //                     the engine has no poison condition to cure. Tests 250+; CLIENT_BUILD unchanged.
-const VERSION = '3.37.189';
+const VERSION = '3.37.190';
 // The client bundle stamp — bumped with EVERY client.js deploy; /api/version
 // serves it so a live tab can hear that its files are stale (v3.37.113).
 const CLIENT_BUILD = 33889;   // v3.37.189: the blind key trace (every dungeon key, with focus and open menu) and the blind log for any character while blind mode is on
-const HEADLINE = "Olbryn's bloodline spells are now Josh's picks: Shocking Grasp, Haste, Dimension Door, Teleport, Chain Lightning, Stormbolts and Time Stop. Stormbolts is new, from the Advanced Player's Guide.";
+const HEADLINE = "Olbryn's bloodline spells are now Josh's picks, with Stormbolts new from the Advanced Player's Guide. Time Stop's unused free castings now end with your turn.";
 module.exports = { VERSION, HEADLINE, CLIENT_BUILD };

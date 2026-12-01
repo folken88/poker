@@ -518,6 +518,10 @@ module.exports = ({ ABILITY_MOD, CAST_MOD, SICKENED_PENALTY, SICKENED_ROUNDS, BL
     }
     // TIME STOP window (v3.37.125): while it holds, non-offensive casts are FREE
     // actions (each already spent its slot above); aiming at a foe crashes time back.
+    // v3.37.190 (found while checking Josh's 'see if timestop is working right'): the counter was cleared only by a hostile
+    // SPELL or at the door, so castings left unused when the turn ended on a weapon attack were still free on a LATER turn.
+    // The spell says 'this turn': a window stamped with an earlier round is closed, silently.
+    if ((m._timeStopCasts || 0) > 0 && m._timeStopRound != null && m._timeStopRound !== this.round) m._timeStopCasts = 0;
     if ((m._timeStopCasts || 0) > 0 && ab.effect !== 'timestop' && !ab.freeAction) {   // already-free actions (Rage, Judgement...) never spend a stolen moment
       if (ab.target === 'enemy' || ab.target === 'aoe') {
         m._timeStopCasts = 0;
@@ -2662,7 +2666,7 @@ module.exports = ({ ABILITY_MOD, CAST_MOD, SICKENED_PENALTY, SICKENED_ROUNDS, BL
       }
       this._note(`${ab.icon} ${m.nickname} STOPS TIME — and layers ${castCount} casting${castCount === 1 ? '' : 's'} into the frozen moment!`, ab.sound);
     } else {
-      m._timeStopCasts = n;
+      m._timeStopCasts = n; m._timeStopRound = this.round;   // v3.37.190: the window belongs to the turn it was cast in (one turn a round)
       this._note(`${ab.icon} ${m.nickname} STOPS TIME — the room hangs frozen! ${n} free castings: buffs, healing or summons cost no action this turn (each spends its slot). Striking at a foe restarts time.`, ab.sound);
     }
     this._broadcast();
